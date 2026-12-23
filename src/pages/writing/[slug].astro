@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Contact from '../../components/Contact.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+import { site } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description} type="article" noindex={draft}>
+  <div class="col">
+    <header class="top">
+      <a href="/">{site.name}</a>
+      <ThemeToggle />
+    </header>
+    <main>
+      <article>
+        <h1 class="name">{title}</h1>
+        <p class="r-meta">
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{draft && ' · Draft'}
+        </p>
+        <div class="prose"><Content /></div>
+      </article>
+    </main>
+    <Contact />
+  </div>
+</Base>

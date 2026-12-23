@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+
+const profiles = [
+  { label: 'GitHub', url: site.github },
+  { label: 'LinkedIn', url: site.linkedin },
+].filter((profile) => profile.url);
+const mailto = site.email && `mailto:${site.email}`;
+---
+
+<footer class="foot" id="contact">
+  <span>{site.location}{mailto && <> · <a href={mailto}>{site.email}</a></>}</span>
+  {
+    (mailto || profiles.length > 0) && (
+      <nav class:list={['contact', { 'email-only': !profiles.length }]} aria-label="Contact">
+        {mailto && <a href={mailto}>Email</a>}
+        {profiles.map(({ label, url }) => (
+          <a href={url}>{label}</a>
+        ))}
+      </nav>
+    )
+  }
+</footer>

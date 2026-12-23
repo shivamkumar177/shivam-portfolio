@@ -1,0 +1,9 @@
+---
+import { layers, sceneDefs } from '../lib/scene';
+
+const shapes = Object.entries(layers)
+  .map(([name, markup]) => `<g id="scene-${name}">${markup}</g>`)
+  .join('');
+---
+
+<svg class="scene-source" width="0" height="0" aria-hidden="true" set:html={`<defs>${sceneDefs}${shapes}</defs>`} />

@@ -1,0 +1,19 @@
+---
+import Panorama from '../components/Panorama.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <Panorama />
+  <main class="col">
+    <div class="plate">
+      <div>
+        <h1 class="name">Page not found</h1>
+        <p class="tag">There’s nothing at this address.</p>
+      </div>
+      <ThemeToggle />
+    </div>
+    <p class="bio end"><a href="/">Back to the home page</a></p>
+  </main>
+</Base>

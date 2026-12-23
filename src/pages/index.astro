@@ -1,0 +1,75 @@
+---
+import Contact from '../components/Contact.astro';
+import Experience from '../components/Experience.astro';
+import Panorama from '../components/Panorama.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { bio, bioLinks, projects, tagline } from '../data/home';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const linkedWords = Object.keys(bioLinks).filter((word) => bioLinks[word]);
+const bioParts = linkedWords.length ? bio.split(new RegExp(`(${linkedWords.join('|')})`)) : [bio];
+---
+
+<Base>
+  <Panorama />
+  <main>
+    <div class="col">
+      <div class="plate">
+        <div>
+          <h1 class="name">{site.name}</h1>
+          <p class="tag">{tagline}</p>
+        </div>
+        <ThemeToggle />
+      </div>
+      <p class="bio">{bioParts.map((part) => (bioLinks[part] ? <a href={bioLinks[part]}>{part}</a> : part))}</p>
+    </div>
+
+    <div class="col col-wide">
+      <Experience />
+    </div>
+
+    <div class="col">
+      <section class="sec" aria-labelledby="h-work">
+        <h2 id="h-work">Selected work</h2>
+        {
+          projects.map(({ name, description, url }) => {
+            const Tag = url ? 'a' : 'div';
+            return (
+              <Tag class="work" href={url || undefined}>
+                <h3 class="w-t">
+                  {name}
+                  {url && (
+                    <svg class="arr" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17L17 7M8 7h9v9" />
+                    </svg>
+                  )}
+                </h3>
+                <p class="w-d">{description}</p>
+              </Tag>
+            );
+          })
+        }
+      </section>
+
+      {
+        posts.length > 0 && (
+          <section class="sec" aria-labelledby="h-writing">
+            <h2 id="h-writing">Writing</h2>
+            {posts.map(({ id, data }) => (
+              <a class="post" href={`/writing/${id}/`}>
+                <span>{data.title}</span>
+                <span class="p-d">{data.draft ? 'Draft' : formatDate(data.date)}</span>
+              </a>
+            ))}
+          </section>
+        )
+      }
+    </div>
+  </main>
+  <div class="col">
+    <Contact />
+  </div>
+</Base>

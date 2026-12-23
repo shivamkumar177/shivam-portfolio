@@ -1,0 +1,41 @@
+---
+import { experience } from '../data/home';
+import Scene from './Scene.astro';
+---
+
+<section class="sec" aria-labelledby="h-experience">
+  <h2 id="h-experience">Experience <span class="sub">Scroll back in time</span></h2>
+  <div class="tod" id="tod">
+    <div class="tod-side" aria-hidden="true">
+      <div class="tod-win">
+        <Scene band={[250, 800]} sunAt={[1070, 300]} />
+        <div class="tod-read">
+          <span class="tod-year">{new Date().getFullYear()}</span>
+          <span class="tod-ago">now · midday</span>
+          <span class="tod-role">{experience[0].short}</span>
+        </div>
+        <i class="tod-prog"></i>
+      </div>
+    </div>
+    <div class="tod-roles">
+      {
+        experience.map((role) => (
+          <article class="role" data-from={role.years.from} data-to={role.years.to} data-short={role.short}>
+            <div class="r-meta">{[role.dates, role.place].filter(Boolean).join(' · ')}</div>
+            <h3>
+              {role.title} <span class="at">at</span> {role.company}
+            </h3>
+            <p class="r-head">{role.summary}</p>
+            <ul>
+              {role.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/time-of-day.ts"></script>

@@ -1,0 +1,28 @@
+---
+import { sun } from '../lib/scene';
+
+interface Props {
+  /** Vertical slice of the 1800-unit-wide artwork to show. */
+  band: [top: number, bottom: number];
+  sunAt: [x: number, y: number];
+}
+
+const { band, sunAt } = Astro.props;
+const height = band[1] - band[0];
+const viewBox = `0 ${band[0]} 1800 ${height}`;
+const skyId = `sky-${band.join('-')}`;
+const use = (name: string) => `<use href="#scene-${name}"/>`;
+const sky =
+  `<linearGradient id="${skyId}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset=".2" style="stop-color:var(--p-sky1)"/><stop offset=".6" style="stop-color:var(--p-sky2)"/></linearGradient>` +
+  `<rect width="1800" height="1000" fill="url(#${skyId})"/>${use('stars')}${sun(...sunAt)}`;
+---
+
+<div class="scene" aria-hidden="true">
+  <div class="scene-view" style={`--band:${height}`}>
+    <svg viewBox={viewBox} set:html={sky} />
+    <svg viewBox={viewBox} class="clouds" set:html={use('clouds')} />
+    <svg viewBox={viewBox} set:html={use('hills')} />
+    <svg viewBox={viewBox} class="train" set:html={use('train')} />
+    <svg viewBox={viewBox} set:html={use('land')} />
+  </div>
+</div>

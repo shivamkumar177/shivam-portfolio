@@ -1,0 +1,31 @@
+---
+import Scene from './Scene.astro';
+import SceneSource from './SceneSource.astro';
+---
+
+<div
+  class="pan"
+  id="panorama"
+  role="img"
+  aria-label="Painted panorama of Pune: Sinhagad fort on the flat-topped Sahyadri hills, a train on a ghat viaduct, the Shaniwar Wada gateway, a green low-rise city and fields."
+>
+  <SceneSource />
+  <Scene band={[250, 900]} sunAt={[560, 330]} />
+</div>
+
+<script>
+  import { onFrame } from '../scripts/on-frame';
+
+  const panorama = document.querySelector<HTMLElement>('#panorama')!;
+  const view = panorama.querySelector<HTMLElement>('.scene-view')!;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  onFrame(() => {
+    const y = reduceMotion.matches ? 0 : Math.max(0, scrollY);
+    const height = panorama.offsetHeight;
+    if (y > height + 40) return;
+    const k = Math.min(1, y / height);
+    view.style.transform = y ? `translate3d(0,${y * 0.32}px,0) scale(${1 + k * 0.04})` : '';
+    view.style.opacity = String(1 - k * 0.55);
+  });
+</script>
