@@ -80,7 +80,7 @@ export const experience: Role[] = [
     dates: '2018 — 2022',
     short: 'Studying',
     years: { from: 2018, to: 2021.9 },
-    summary: 'Studied computer science, and spent a lot of evenings on competitive programming.',
+    summary: 'Studied computer science and information technology, alongside competitive programming.',
     points: [
       'Solved 1,200+ algorithm problems across CodeChef, Codeforces and others.',
       'Google Hash Code all-India rank 632; CodeChef rating 1710.',
